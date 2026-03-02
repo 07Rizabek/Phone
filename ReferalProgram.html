@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Реферальная программа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="referral">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Реферальная программа</h1>
+    <p class="section-subtitle">Приглашайте друзей в TechZone и получайте вознаграждение за их покупки.</p>
+
+    <section class="section">
+      <article class="widget glass">
+        <h2 class="section-title">Как это работает</h2>
+        <ul class="spec-list">
+          <li><span>1. Скопируйте личную ссылку</span><strong>1 клик</strong></li>
+          <li><span>2. Поделитесь с друзьями</span><strong>мессенджеры / соцсети</strong></li>
+          <li><span>3. Получите начисление после оплаты</span><strong>автоматически</strong></li>
+        </ul>
+
+        <div class="form-grid" style="margin-top:1rem;">
+          <label>
+            Ваша персональная ссылка
+            <input id="refLink" type="text" readonly>
+          </label>
+          <button class="btn btn-neon" id="copyRefLink" type="button">Скопировать ссылку</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Статистика приглашений</h2>
+      <div class="stats-grid">
+        <article class="stat-card glass">
+          <h3 id="refEarned">0 руб.</h3>
+          <p>Заработано всего</p>
+        </article>
+        <article class="stat-card glass">
+          <h3 id="refInvited">0</h3>
+          <p>Приглашено пользователей</p>
+        </article>
+        <article class="stat-card glass">
+          <h3 id="refPaid">0</h3>
+          <p>Сделали покупки</p>
+        </article>
+        <article class="stat-card glass">
+          <h3 id="refConversion">0%</h3>
+          <p>Конверсия в покупки</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="simple-card glass">
+        <h2>Совет для роста дохода</h2>
+        <p>Добавляйте к ссылке короткое описание выгоды: кредит 0%, бонусы и самые популярные модели месяца.</p>
+        <a class="btn btn-ghost" href="home.html">Открыть акцию на главной</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Рекомендуйте и зарабатывайте.</span>
+      <div class="inline-links">
+        <a href="Profile.html">Профиль</a>
+        <a href="BonusProgram.html">Бонусы</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

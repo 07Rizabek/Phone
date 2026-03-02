@@ -1,0 +1,87 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - Корзина{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Корзина</h1>
+  <p class="section-subtitle">Изменяйте количество, применяйте бонусы и переходите к оформлению.</p>
+
+  <div class="basket-layout">
+    <section class="glass widget">
+      <div id="basketItems" class="form-grid">
+        {% for item in items %}
+          <article class="basket-item">
+            {% if item.product.main_image %}
+              <img src="{{ item.product.main_image.image_url }}" alt="{{ item.product.name }}">
+            {% endif %}
+            <div>
+              <h3 style="margin:0;font-size:1rem;">{{ item.product.name }}</h3>
+              <p class="phone-meta">{{ item.product.memory_gb }} ГБ · {{ item.product.camera_mp }} МП</p>
+              <div class="qty-controls">
+                <form method="post" action="{% url 'cart_update' product_id=item.product.id %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="dec">
+                  <button class="qty-btn" type="submit">-</button>
+                </form>
+                <strong>{{ item.qty }}</strong>
+                <form method="post" action="{% url 'cart_update' product_id=item.product.id %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="inc">
+                  <button class="qty-btn" type="submit">+</button>
+                </form>
+                <form method="post" action="{% url 'cart_remove' product_id=item.product.id %}">
+                  {% csrf_token %}
+                  <button class="icon-btn" type="submit">Удалить</button>
+                </form>
+              </div>
+            </div>
+            <strong>{{ item.line_total|money }}</strong>
+          </article>
+        {% empty %}
+          <article id="basketEmpty" class="simple-card glass">
+            <h3>Корзина пока пуста</h3>
+            <p>Добавьте понравившиеся модели из каталога.</p>
+            <a class="btn btn-neon" href="{% url 'catalog' %}">Перейти в каталог</a>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <aside class="checkout-wrap glass">
+      <h2 class="section-title">Итог</h2>
+
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'cart_apply_bonus' %}">
+          {% csrf_token %}
+          <label>
+            Списать бонусы (доступно: {{ available_bonuses }})
+            <input type="number" name="bonus" id="bonusUseInput" min="0" step="1" value="{{ applied_bonus }}" max="{{ max_bonus }}">
+          </label>
+          <button class="btn btn-ghost" id="applyBonuses" type="submit">Применить бонусы</button>
+        </form>
+        <p class="section-subtitle" id="bonusHint">Доступно к списанию до {{ max_bonus|money }}.</p>
+      {% else %}
+        <p class="section-subtitle">Авторизуйтесь, чтобы списывать бонусы.</p>
+        <a class="btn btn-ghost" href="{% url 'login' %}?next={% url 'basket' %}">Войти</a>
+      {% endif %}
+
+      <ul class="summary-list">
+        <li><span>Сумма товаров</span><strong id="basketSubtotal">{{ subtotal|money }}</strong></li>
+        <li><span>Скидка бонусами</span><strong id="basketBonus">-{{ applied_bonus|money }}</strong></li>
+        <li><span>К оплате</span><strong id="basketTotal">{{ total|money }}</strong></li>
+      </ul>
+
+      <div class="cta-row" style="margin-top:1rem;">
+        {% if user.is_authenticated %}
+          <a class="btn btn-neon" id="goCheckout" href="{% url 'order' %}">Оформить</a>
+        {% else %}
+          <a class="btn btn-neon" href="{% url 'login' %}?next={% url 'order' %}">Войти для оформления</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{% url 'catalog' %}">Продолжить покупки</a>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}

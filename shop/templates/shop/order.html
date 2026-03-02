@@ -1,0 +1,75 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - Оформление заказа{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Оформление заказа</h1>
+  <p class="section-subtitle">Заполните данные покупателя, выберите доставку и способ оплаты.</p>
+
+  <div class="order-grid">
+    <section class="glass checkout-wrap">
+      <form method="post" id="orderForm" class="form-grid">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label>
+          {{ form.customer_name.label }}
+          {{ form.customer_name }}
+          {{ form.customer_name.errors }}
+        </label>
+        <label>
+          {{ form.phone.label }}
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </label>
+        <label>
+          {{ form.email.label }}
+          {{ form.email }}
+          {{ form.email.errors }}
+        </label>
+        <label>
+          {{ form.city.label }}
+          {{ form.city }}
+          {{ form.city.errors }}
+        </label>
+        <label>
+          {{ form.address.label }}
+          {{ form.address }}
+          {{ form.address.errors }}
+        </label>
+        <label>
+          {{ form.delivery.label }}
+          {{ form.delivery }}
+          {{ form.delivery.errors }}
+        </label>
+        <label>
+          {{ form.payment.label }}
+          {{ form.payment }}
+          {{ form.payment.errors }}
+        </label>
+        <button class="btn btn-neon" type="submit">Подтвердить заказ</button>
+      </form>
+    </section>
+
+    <aside class="glass checkout-wrap">
+      <h2 class="section-title">Подтверждение заказа</h2>
+      <ul class="summary-list" id="orderItems">
+        {% for item in items %}
+          <li>
+            <span>{{ item.product.name }} x {{ item.qty }}</span>
+            <strong>{{ item.line_total|money }}</strong>
+          </li>
+        {% endfor %}
+      </ul>
+      <hr style="border-color: rgba(208,161,255,0.25); width:100%;">
+      <ul class="summary-list">
+        <li><span>Сумма товаров</span><strong id="orderSubtotal">{{ subtotal|money }}</strong></li>
+        <li><span>Списано бонусов</span><strong id="orderBonus">-{{ bonus_used|money }}</strong></li>
+        <li><span>Итого к оплате</span><strong id="orderTotal">{{ total|money }}</strong></li>
+      </ul>
+      <p class="section-subtitle">После подтверждения заказ появится в вашем профиле.</p>
+    </aside>
+  </div>
+</main>
+{% endblock %}

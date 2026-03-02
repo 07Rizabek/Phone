@@ -1,0 +1,151 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - {{ product.name }}{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <div class="product-layout">
+    <article class="product-gallery glass">
+      <div class="gallery-main">
+        {% if product.main_image %}
+          <img id="mainProductImage" src="{{ product.main_image.image_url }}" alt="{{ product.name }}">
+        {% endif %}
+      </div>
+      <div id="thumbTrack" class="thumb-track">
+        {% for image in product.images.all %}
+          <button class="thumb-btn {% if image.is_main or forloop.first %}active{% endif %}" type="button">
+            <img src="{{ image.image_url }}" alt="{{ product.name }} {{ forloop.counter }}">
+          </button>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="product-info glass">
+      <span class="pill success" id="productBadge">{{ product.badge|default:"Лучший выбор" }}</span>
+      <h1 class="section-title" id="productName">{{ product.name }}</h1>
+      <p class="section-subtitle" id="productRating">
+        Рейтинг покупателей: {{ product.average_rating|floatformat:1 }}/5
+      </p>
+      <div class="cta-row" id="productTaskTags">
+        {% for task in product.tasks %}
+          <span class="pill">{{ task|task_label }}</span>
+        {% endfor %}
+      </div>
+      <div class="price-row" style="margin-top:1rem;">
+        <span class="price" id="productPrice">{{ product.price|money }}</span>
+        {% if product.old_price %}
+          <span class="old-price" id="productOldPrice">{{ product.old_price|money }}</span>
+        {% endif %}
+      </div>
+      <div class="card-actions" style="margin-top:1rem;">
+        <form method="post" action="{% url 'cart_add' product_id=product.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% url 'basket' %}">
+          <button class="btn btn-neon" type="submit">Купить</button>
+        </form>
+        <a class="btn btn-ghost" href="{% url 'credit' %}?price={{ product.price|floatformat:0 }}">В кредит</a>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'favorite_toggle' product_id=product.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button class="icon-btn {% if product.id in user_favorite_ids %}active{% endif %}" type="submit">Избранное</button>
+          </form>
+        {% endif %}
+      </div>
+
+      <h2 style="margin:1.2rem 0 .5rem;">Характеристики</h2>
+      <ul class="spec-list" id="productSpecs">
+        {% for key, value in product.specs.items %}
+          <li><span>{{ key }}</span><strong>{{ value }}</strong></li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+
+  <section class="section">
+    <div class="info-grid">
+      <article class="widget glass">
+        <h2 class="section-title">Кредитный калькулятор</h2>
+        <div class="form-grid">
+          <label>
+            Срок, месяцев
+            <input id="creditMonths" type="number" min="3" max="36" value="12">
+          </label>
+          <label>
+            Первоначальный взнос
+            <input id="creditDownPayment" type="number" min="0" step="1000" value="10000">
+          </label>
+          <label>
+            Ставка, % годовых
+            <select id="creditRate">
+              <option value="0">0% (акция)</option>
+              <option value="8">8%</option>
+              <option value="12">12%</option>
+              <option value="16">16%</option>
+            </select>
+          </label>
+        </div>
+        <div class="notice"><strong>Ежемесячный платеж:</strong> <span id="monthlyPayment">0 руб.</span></div>
+      </article>
+      <article class="widget glass">
+        <h2 class="section-title">История цены</h2>
+        <div style="height:220px;">
+          <canvas id="priceChart"></canvas>
+        </div>
+        <p class="section-subtitle hidden" id="priceChartFallback"></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Сравнение с другими телефонами</h2>
+    <div class="table-wrap glass">
+      <table>
+        <thead>
+          <tr>
+            <th>Модель</th>
+            <th>Цена</th>
+            <th>Камера</th>
+            <th>Память</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody id="comparisonBody">
+          {% for item in comparisons %}
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.price|money }}</td>
+              <td>{{ item.camera_mp }} МП</td>
+              <td>{{ item.memory_gb }} ГБ</td>
+              <td><a href="{% url 'product_detail' slug=item.slug %}">Открыть</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Честные отзывы</h2>
+    <p class="section-subtitle">Отзывы публикуются автоматически после покупки и не редактируются администрацией.</p>
+    <div id="productReviews" class="card-grid">
+      {% for review in product.reviews.all %}
+        <article class="review-card glass">
+          <h3>{{ review.author_name }} · {{ review.rating|stars }}</h3>
+          <p>{{ review.text }}</p>
+        </article>
+      {% empty %}
+        <article class="simple-card glass"><h3>Отзывов пока нет</h3></article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{{ product.price|floatformat:0|json_script:"product-price" }}
+{{ history_labels|json_script:"price-labels" }}
+{{ history_prices|json_script:"price-values" }}
+{% endblock %}
+
+{% block script_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}

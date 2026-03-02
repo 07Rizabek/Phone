@@ -1,0 +1,127 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - Главная{% endblock %}
+
+{% block content %}
+<main>
+  <section class="hero container">
+    <article class="hero-card glass">
+      <span class="pill success">Акция месяца</span>
+      <h1>Кредит 0% на 12 месяцев в TechZone</h1>
+      <p>Выберите смартфон под свои задачи и оформите покупку за 5 минут: без переплат, с бонусами и прозрачными условиями.</p>
+      <div class="cta-row">
+        <a class="btn btn-neon" href="{% url 'catalog' %}">Перейти в каталог</a>
+        <a class="btn btn-ghost" href="{% url 'credit' %}">Оформить кредит</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title">Кредит 0% и быстрый старт</h2>
+    <p class="section-subtitle">Гибкие условия, прозрачные платежи и мгновенное решение.</p>
+    <div class="kpi-grid">
+      <article class="kpi glass">
+        <h3>0%</h3>
+        <p>На 12 месяцев без скрытых комиссий</p>
+      </article>
+      <article class="kpi glass">
+        <h3>15 минут</h3>
+        <p>Среднее время одобрения заявки</p>
+      </article>
+      <article class="kpi glass">
+        <h3>40 000+</h3>
+        <p>Довольных клиентов TechZone</p>
+      </article>
+      <article class="kpi glass">
+        <h3>до 25%</h3>
+        <p>Оплата бонусами от суммы заказа</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title">Подбор по категориям</h2>
+    <p class="section-subtitle">Быстрый выбор телефона под ваш сценарий.</p>
+    <div class="card-grid">
+      <article class="category-card glass">
+        <span class="pill">Для игр</span>
+        <h3>Максимальная производительность</h3>
+        <p>Высокая частота экрана, мощный чип и эффективное охлаждение.</p>
+        <a class="btn btn-soft" href="{% url 'catalog' %}?task=games">Смотреть</a>
+      </article>
+      <article class="category-card glass">
+        <span class="pill">Для фото</span>
+        <h3>Фокус на камеру</h3>
+        <p>Оптическая стабилизация, качественная ночная съемка и портретный режим.</p>
+        <a class="btn btn-soft" href="{% url 'catalog' %}?task=photo">Смотреть</a>
+      </article>
+      <article class="category-card glass">
+        <span class="pill">Для учебы</span>
+        <h3>Доступно и надежно</h3>
+        <p>Оптимальный баланс цены, автономности и производительности.</p>
+        <a class="btn btn-soft" href="{% url 'catalog' %}?task=study">Смотреть</a>
+      </article>
+      <article class="category-card glass">
+        <span class="pill">Для работы</span>
+        <h3>Скорость и многозадачность</h3>
+        <p>Большой объем памяти и стабильная работа при высоких нагрузках.</p>
+        <a class="btn btn-soft" href="{% url 'catalog' %}?task=work">Смотреть</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="toolbar">
+      <div>
+        <h2 class="section-title">Популярные телефоны</h2>
+        <p class="section-subtitle">Топ-модели, которые чаще всего выбирают в этом месяце.</p>
+      </div>
+      <a class="btn btn-ghost" href="{% url 'catalog' %}">Весь каталог</a>
+    </div>
+    <div class="card-grid">
+      {% for product in popular_products %}
+        {% include "shop/partials/product_card.html" with product=product %}
+      {% empty %}
+        <article class="simple-card glass"><h3>Товаров пока нет</h3></article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title">Преимущества программ TechZone</h2>
+    <p class="section-subtitle">Покупайте выгоднее: бонусы + реферальная программа.</p>
+    <div class="info-grid">
+      <article class="info-card glass">
+        <span class="pill">Бонусная программа</span>
+        <h3>Копите и списывайте баллы</h3>
+        <p>Получайте бонусы за каждую покупку, отзывы и участие в промо-акциях.</p>
+        <a class="btn btn-neon" href="{% url 'bonus' %}">Перейти к бонусам</a>
+      </article>
+      <article class="info-card glass">
+        <span class="pill">Реферальная программа</span>
+        <h3>Зарабатывайте с приглашений</h3>
+        <p>Делитесь личной ссылкой, получайте вознаграждение за покупки друзей.</p>
+        <a class="btn btn-neon" href="{% url 'referral' %}">Открыть реферальную</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title">Честные отзывы</h2>
+    <p class="section-subtitle">Отзывы публикуются автоматически и не редактируются администрацией.</p>
+    <div class="card-grid">
+      {% for review in top_reviews %}
+        <article class="review-card glass">
+          <h3>{{ review.author_name }} · {{ review.rating|stars }}</h3>
+          <p>{{ review.text }}</p>
+          <p><strong>{{ review.product.name }}</strong></p>
+        </article>
+      {% empty %}
+        <article class="simple-card glass"><h3>Отзывов пока нет</h3></article>
+      {% endfor %}
+    </div>
+    <div class="notice">Мы показываем только реальные отзывы после подтвержденной покупки.</div>
+  </section>
+</main>
+{% endblock %}

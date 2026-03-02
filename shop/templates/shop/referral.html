@@ -1,0 +1,65 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - Реферальная программа{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Реферальная программа</h1>
+  <p class="section-subtitle">Приглашайте друзей в TechZone и получайте вознаграждение за их покупки.</p>
+
+  <section class="section">
+    <article class="widget glass">
+      <h2 class="section-title">Как это работает</h2>
+      <ul class="spec-list">
+        <li><span>1. Скопируйте личную ссылку</span><strong>1 клик</strong></li>
+        <li><span>2. Поделитесь с друзьями</span><strong>мессенджеры / соцсети</strong></li>
+        <li><span>3. Получите начисление после оплаты</span><strong>автоматически</strong></li>
+      </ul>
+      <div class="form-grid" style="margin-top:1rem;">
+        <label>
+          Ваша персональная ссылка
+          <input id="refLink" type="text" readonly value="{{ referral_link }}">
+        </label>
+        <button class="btn btn-neon" id="copyRefLink" type="button">Скопировать ссылку</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Статистика приглашений</h2>
+    <div class="stats-grid">
+      <article class="stat-card glass">
+        <h3 id="refEarned">{{ profile_obj.referral_earnings|money }}</h3>
+        <p>Заработано всего</p>
+      </article>
+      <article class="stat-card glass">
+        <h3 id="refInvited">{{ profile_obj.referral_invited }}</h3>
+        <p>Приглашено пользователей</p>
+      </article>
+      <article class="stat-card glass">
+        <h3 id="refPaid">{{ profile_obj.referral_paid_users }}</h3>
+        <p>Сделали покупки</p>
+      </article>
+      <article class="stat-card glass">
+        <h3 id="refConversion">
+          {% if profile_obj.referral_invited %}
+            {% widthratio profile_obj.referral_paid_users profile_obj.referral_invited 100 %}%
+          {% else %}
+            0%
+          {% endif %}
+        </h3>
+        <p>Конверсия в покупки</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="simple-card glass">
+      <h2>Совет для роста дохода</h2>
+      <p>Добавляйте к ссылке короткое описание выгоды: кредит 0%, бонусы и самые популярные модели месяца.</p>
+      <a class="btn btn-ghost" href="{% url 'home' %}">Открыть акцию на главной</a>
+    </article>
+  </section>
+</main>
+{% endblock %}

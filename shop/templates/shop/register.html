@@ -1,0 +1,44 @@
+{% extends "shop/base.html" %}
+
+{% block title %}TechZone - Регистрация{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Регистрация</h1>
+  <p class="section-subtitle">Создайте аккаунт, чтобы сохранять профиль, избранное и историю заказов.</p>
+
+  <section class="glass checkout-wrap" style="max-width: 560px; margin: 0 auto;">
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label>
+        {{ form.username.label }}
+        {{ form.username }}
+        {{ form.username.errors }}
+      </label>
+      <label>
+        {{ form.name.label }}
+        {{ form.name }}
+        {{ form.name.errors }}
+      </label>
+      <label>
+        {{ form.email.label }}
+        {{ form.email }}
+        {{ form.email.errors }}
+      </label>
+      <label>
+        {{ form.password1.label }}
+        {{ form.password1 }}
+        {{ form.password1.errors }}
+      </label>
+      <label>
+        {{ form.password2.label }}
+        {{ form.password2 }}
+        {{ form.password2.errors }}
+      </label>
+      <button class="btn btn-neon" type="submit">Создать аккаунт</button>
+      <a class="btn btn-ghost" href="{% url 'login' %}">Уже есть аккаунт</a>
+    </form>
+  </section>
+</main>
+{% endblock %}

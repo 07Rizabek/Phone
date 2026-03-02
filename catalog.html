@@ -1,0 +1,124 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Каталог</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="catalog">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Каталог смартфонов</h1>
+    <p class="section-subtitle">Фильтруйте по цене, бренду, памяти, камере и задачам.</p>
+
+    <div class="catalog-layout">
+      <aside class="filters glass">
+        <div class="form-grid">
+          <label>
+            Цена от
+            <input type="range" id="priceMin" step="1000">
+            <span class="range-value" id="priceMinValue">0 руб.</span>
+          </label>
+
+          <label>
+            Цена до
+            <input type="range" id="priceMax" step="1000">
+            <span class="range-value" id="priceMaxValue">0 руб.</span>
+          </label>
+
+          <label>
+            Бренд
+            <select id="brandFilter">
+              <option value="">Все бренды</option>
+            </select>
+          </label>
+
+          <label>
+            Память
+            <select id="memoryFilter">
+              <option value="">Любая</option>
+              <option value="128">от 128 ГБ</option>
+              <option value="256">от 256 ГБ</option>
+              <option value="512">от 512 ГБ</option>
+            </select>
+          </label>
+
+          <label>
+            Камера
+            <select id="cameraFilter">
+              <option value="">Любая</option>
+              <option value="50">от 50 МП</option>
+              <option value="108">от 108 МП</option>
+              <option value="180">от 180 МП</option>
+            </select>
+          </label>
+
+          <label>
+            Задачи
+            <select id="taskFilter">
+              <option value="">Все сценарии</option>
+              <option value="games">Для игр</option>
+              <option value="photo">Для фото</option>
+              <option value="study">Для учебы</option>
+              <option value="work">Для работы</option>
+            </select>
+          </label>
+
+          <button class="btn btn-ghost" id="resetFilters" type="button">Сбросить фильтры</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="toolbar">
+          <span class="pill" id="catalogCount">Найдено: 0</span>
+          <label style="max-width: 250px; width: 100%;">
+            Сортировка
+            <select id="sortFilter">
+              <option value="popular">Популярные</option>
+              <option value="new">Новые</option>
+              <option value="cheaper">Дешевле</option>
+              <option value="expensive">Дороже</option>
+            </select>
+          </label>
+        </div>
+        <div id="catalogGrid" class="card-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Премиальный магазин смартфонов.</span>
+      <div class="inline-links">
+        <a href="categories.html">Категории</a>
+        <a href="credit.html">Рассрочка</a>
+        <a href="basket.html">Корзина</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

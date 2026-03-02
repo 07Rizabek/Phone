@@ -1,0 +1,69 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - Бонусная программа{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Бонусная программа</h1>
+  <p class="section-subtitle">Получайте бонусы за покупки и используйте их при следующей оплате.</p>
+
+  <div class="stats-grid">
+    <article class="stat-card glass">
+      <h3 id="bonusBalance">{{ profile_obj.bonus_points }}</h3>
+      <p>Доступно бонусов</p>
+    </article>
+    <article class="stat-card glass">
+      <h3>3%</h3>
+      <p>Начисление от суммы заказа</p>
+    </article>
+    <article class="stat-card glass">
+      <h3>до 25%</h3>
+      <p>Можно оплатить бонусами</p>
+    </article>
+    <article class="stat-card glass">
+      <h3>+120</h3>
+      <p>За честный отзыв о покупке</p>
+    </article>
+  </div>
+
+  <section class="section">
+    <article class="widget glass">
+      <h2 class="section-title">Как начисляются баллы</h2>
+      <ul class="spec-list">
+        <li><span>Покупка смартфона</span><strong>+3% от суммы</strong></li>
+        <li><span>Отзыв после покупки</span><strong>+120 бонусов</strong></li>
+        <li><span>Покупка по реферальной ссылке</span><strong>+доп. бонусы по акции</strong></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">История начислений</h2>
+    <div class="table-wrap glass">
+      <table>
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Операция</th>
+            <th>Бонусы</th>
+          </tr>
+        </thead>
+        <tbody id="bonusHistoryBody">
+          {% for tx in transactions %}
+            <tr>
+              <td>{{ tx.created_at|date:"Y-m-d" }}</td>
+              <td>{{ tx.action }}</td>
+              <td class="{% if tx.points >= 0 %}status-ok{% else %}status-danger{% endif %}">
+                {% if tx.points > 0 %}+{% endif %}{{ tx.points }}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3">Операций пока нет.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

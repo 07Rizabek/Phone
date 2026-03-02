@@ -1,0 +1,128 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Страница товара</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="item">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <div class="product-layout">
+      <article class="product-gallery glass">
+        <div class="gallery-main">
+          <img id="mainProductImage" src="" alt="Изображение телефона">
+        </div>
+        <div id="thumbTrack" class="thumb-track"></div>
+      </article>
+
+      <article class="product-info glass">
+        <span class="pill success" id="productBadge">Лучший выбор</span>
+        <h1 class="section-title" id="productName">Смартфон</h1>
+        <p class="section-subtitle" id="productRating">Рейтинг покупателей</p>
+        <div class="cta-row" id="productTaskTags"></div>
+        <div class="price-row" style="margin-top:1rem;">
+          <span class="price" id="productPrice">0 руб.</span>
+          <span class="old-price" id="productOldPrice">0 руб.</span>
+        </div>
+        <div class="card-actions" style="margin-top:1rem;">
+          <button class="btn btn-neon" id="buyNowBtn">Купить</button>
+          <button class="btn btn-ghost" id="creditBtn">В кредит</button>
+          <button class="icon-btn" id="favoriteBtn">Избранное</button>
+        </div>
+
+        <h2 style="margin:1.2rem 0 .5rem;">Характеристики</h2>
+        <ul class="spec-list" id="productSpecs"></ul>
+      </article>
+    </div>
+
+    <section class="section">
+      <div class="info-grid">
+        <article class="widget glass">
+          <h2 class="section-title">Кредитный калькулятор</h2>
+          <div class="form-grid">
+            <label>
+              Срок, месяцев
+              <input id="creditMonths" type="number" min="3" max="36" value="12">
+            </label>
+            <label>
+              Первоначальный взнос
+              <input id="creditDownPayment" type="number" min="0" step="1000" value="10000">
+            </label>
+            <label>
+              Ставка, % годовых
+              <select id="creditRate">
+                <option value="0">0% (акция)</option>
+                <option value="8">8%</option>
+                <option value="12">12%</option>
+                <option value="16">16%</option>
+              </select>
+            </label>
+          </div>
+          <div class="notice"><strong>Ежемесячный платеж:</strong> <span id="monthlyPayment">0 руб.</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Сравнение с другими телефонами</h2>
+      <div class="table-wrap glass">
+        <table>
+          <thead>
+            <tr>
+              <th>Модель</th>
+              <th>Цена</th>
+              <th>Камера</th>
+              <th>Память</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Честные отзывы</h2>
+      <p class="section-subtitle">Отзывы публикуются автоматически после покупки и не редактируются администрацией.</p>
+      <div id="productReviews" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Выбирайте технологично.</span>
+      <div class="inline-links">
+        <a href="catalog.html">Назад в каталог</a>
+        <a href="credit.html">Кредит</a>
+        <a href="basket.html">Корзина</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+

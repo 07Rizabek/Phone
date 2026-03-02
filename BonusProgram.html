@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Бонусная программа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="bonus">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Бонусная программа</h1>
+    <p class="section-subtitle">Получайте бонусы за покупки и используйте их при следующей оплате.</p>
+
+    <div class="stats-grid">
+      <article class="stat-card glass">
+        <h3 id="bonusBalance">0</h3>
+        <p>Доступно бонусов</p>
+      </article>
+      <article class="stat-card glass">
+        <h3>3%</h3>
+        <p>Начисление от суммы заказа</p>
+      </article>
+      <article class="stat-card glass">
+        <h3>до 25%</h3>
+        <p>Можно оплатить бонусами</p>
+      </article>
+      <article class="stat-card glass">
+        <h3>+120</h3>
+        <p>За честный отзыв о покупке</p>
+      </article>
+    </div>
+
+    <section class="section">
+      <article class="widget glass">
+        <h2 class="section-title">Как начисляются баллы</h2>
+        <ul class="spec-list">
+          <li><span>Покупка смартфона</span><strong>+3% от суммы</strong></li>
+          <li><span>Отзыв после покупки</span><strong>+120 бонусов</strong></li>
+          <li><span>Покупка по реферальной ссылке</span><strong>+доп. бонусы по акции</strong></li>
+        </ul>
+
+        <div class="form-grid" style="margin-top:1rem;">
+          <label>
+            Сумма покупки для расчета списания
+            <input type="number" id="bonusPurchaseAmount" min="0" value="60000" step="1000">
+          </label>
+        </div>
+        <div class="notice" id="bonusUsageHint">Можно списать до 0 бонусов.</div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">История начислений</h2>
+      <div class="table-wrap glass">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Операция</th>
+              <th>Бонусы</th>
+            </tr>
+          </thead>
+          <tbody id="bonusHistoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Программа лояльности для каждого заказа.</span>
+      <div class="inline-links">
+        <a href="basket.html">Использовать бонусы в корзине</a>
+        <a href="catalog.html">Выбрать телефон</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

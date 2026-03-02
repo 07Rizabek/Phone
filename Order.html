@@ -1,0 +1,110 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Оформление заказа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="order">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Оформление заказа</h1>
+    <p class="section-subtitle">Заполните данные покупателя, выберите доставку и способ оплаты.</p>
+
+    <div class="order-grid">
+      <section class="glass checkout-wrap">
+        <form id="orderForm" class="form-grid">
+          <label>
+            ФИО
+            <input id="customerName" type="text" required>
+          </label>
+          <label>
+            Телефон
+            <input id="customerPhone" type="tel" required>
+          </label>
+          <label>
+            Email
+            <input id="customerEmail" type="email" required>
+          </label>
+          <label>
+            Город
+            <input id="customerCity" type="text" required>
+          </label>
+          <label>
+            Адрес доставки
+            <textarea name="address" rows="3" required></textarea>
+          </label>
+
+          <label>
+            Способ доставки
+            <select name="delivery" required>
+              <option value="Курьер">Курьер по городу</option>
+              <option value="Самовывоз">Самовывоз из магазина</option>
+              <option value="Почта">Почтовая доставка</option>
+            </select>
+          </label>
+
+          <label>
+            Способ оплаты
+            <select name="payment" required>
+              <option value="Картой онлайн">Картой онлайн</option>
+              <option value="Наличными">Наличными при получении</option>
+              <option value="Кредит">Кредит / Рассрочка</option>
+            </select>
+          </label>
+
+          <button class="btn btn-neon" type="submit">Подтвердить заказ</button>
+        </form>
+
+        <div id="orderMessage" class="notice hidden"></div>
+      </section>
+
+      <aside class="glass checkout-wrap">
+        <h2 class="section-title">Подтверждение заказа</h2>
+        <ul class="summary-list" id="orderItems"></ul>
+        <hr style="border-color: rgba(208,161,255,0.25); width:100%;">
+        <ul class="summary-list">
+          <li><span>Сумма товаров</span><strong id="orderSubtotal">0 руб.</strong></li>
+          <li><span>Списано бонусов</span><strong id="orderBonus">0 руб.</strong></li>
+          <li><span>Итого к оплате</span><strong id="orderTotal">0 руб.</strong></li>
+        </ul>
+        <p class="section-subtitle">После подтверждения заказ появится в вашем профиле.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Безопасное оформление заказа.</span>
+      <div class="inline-links">
+        <a href="basket.html">Назад в корзину</a>
+        <a href="Profile.html">Профиль</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

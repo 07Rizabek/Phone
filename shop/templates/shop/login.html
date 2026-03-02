@@ -1,0 +1,30 @@
+{% extends "shop/base.html" %}
+
+{% block title %}TechZone - Вход{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Вход в аккаунт</h1>
+  <p class="section-subtitle">Авторизуйтесь, чтобы видеть профиль, бонусы, заказы и избранное.</p>
+
+  <section class="glass checkout-wrap" style="max-width: 560px; margin: 0 auto;">
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label>
+        {{ form.username.label }}
+        {{ form.username }}
+      </label>
+      <label>
+        {{ form.password.label }}
+        {{ form.password }}
+      </label>
+      {% if request.GET.next %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+      {% endif %}
+      <button class="btn btn-neon" type="submit">Войти</button>
+      <a class="btn btn-ghost" href="{% url 'register' %}">Создать аккаунт</a>
+    </form>
+  </section>
+</main>
+{% endblock %}

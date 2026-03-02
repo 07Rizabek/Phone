@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TechZone{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'shop/styles.css' %}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body data-page="{{ page_key|default:'' }}">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="{% url 'home' %}">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="{% url 'home' %}" class="{% if page_key == 'home' %}active{% endif %}">Главная</a>
+        <a href="{% url 'catalog' %}" class="{% if page_key == 'catalog' or page_key == 'item' %}active{% endif %}">Каталог</a>
+        <a href="{% url 'categories' %}" class="{% if page_key == 'categories' %}active{% endif %}">Категории</a>
+        <a href="{% url 'credit' %}" class="{% if page_key == 'credit' %}active{% endif %}">Кредит</a>
+        <a href="{% url 'bonus' %}" class="{% if page_key == 'bonus' %}active{% endif %}">Бонусы</a>
+        <a href="{% url 'referral' %}" class="{% if page_key == 'referral' %}active{% endif %}">Рефералы</a>
+        <a href="{% url 'profile' %}" class="{% if page_key == 'profile' %}active{% endif %}">Профиль</a>
+      </nav>
+      <div class="cta-row" style="gap:.5rem;">
+        <a class="cart-link" href="{% url 'basket' %}">Корзина <span class="badge-count" data-cart-count>{{ cart_count }}</span></a>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="btn btn-ghost" type="submit">Выход</button>
+          </form>
+        {% else %}
+          <a class="btn btn-ghost" href="{% url 'login' %}?next={{ request.path }}">Вход</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container section" style="padding-bottom:0;">
+      {% for message in messages %}
+        <div class="notice">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone.</span>
+      <div class="inline-links">
+        {% block footer_links %}
+          <a href="{% url 'catalog' %}">Каталог</a>
+          <a href="{% url 'credit' %}">Кредит</a>
+          <a href="{% url 'order' %}">Оформление заказа</a>
+        {% endblock %}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'shop/app.js' %}"></script>
+  {% block script_extra %}{% endblock %}
+</body>
+</html>

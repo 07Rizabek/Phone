@@ -1,0 +1,39 @@
+{% extends "shop/base.html" %}
+
+{% block title %}TechZone - Категории{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Категории смартфонов</h1>
+  <p class="section-subtitle">Выберите готовую подборку или перейдите к умной фильтрации.</p>
+
+  <div class="card-grid">
+    {% for card in cards %}
+      <article class="category-card glass">
+        <span class="pill">{{ card.title }}</span>
+        <h3 style="margin-top:.65rem;">{{ card.title }}</h3>
+        <p>{{ card.description }}</p>
+        <p style="margin-top:.65rem;">
+          <strong>Хит:</strong>
+          {% if card.top_product %}{{ card.top_product.name }}{% else %}Скоро{% endif %}
+        </p>
+        <a class="btn btn-neon" href="{% url 'catalog' %}?task={{ card.key }}">Открыть подборку</a>
+      </article>
+    {% endfor %}
+  </div>
+
+  <section class="section">
+    <article class="glass simple-card">
+      <h2>Умная фильтрация</h2>
+      <p>Если нужна более точная подборка по цене, памяти и камере, используйте каталог с динамическими фильтрами.</p>
+      <div class="cta-row">
+        <a class="btn btn-neon" href="{% url 'catalog' %}">Открыть каталог</a>
+        <a class="btn btn-ghost" href="{% url 'catalog' %}?task=games">Для игр</a>
+        <a class="btn btn-ghost" href="{% url 'catalog' %}?task=photo">Для фото</a>
+        <a class="btn btn-ghost" href="{% url 'catalog' %}?task=study">Для учебы</a>
+        <a class="btn btn-ghost" href="{% url 'catalog' %}?task=work">Для работы</a>
+      </div>
+    </article>
+  </section>
+</main>
+{% endblock %}

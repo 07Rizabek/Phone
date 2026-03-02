@@ -1,0 +1,150 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Главная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <article class="hero-card glass">
+        <span class="pill success">Акция месяца</span>
+        <h1>Кредит 0% на 12 месяцев в TechZone</h1>
+        <p>Выберите смартфон под свои задачи и оформите покупку за 5 минут: без переплат, с бонусами и прозрачными условиями.</p>
+        <div class="cta-row">
+          <a class="btn btn-neon" href="catalog.html">Перейти в каталог</a>
+          <a class="btn btn-ghost" href="credit.html">Оформить кредит</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Кредит 0% и быстрый старт</h2>
+      <p class="section-subtitle">Гибкие условия, прозрачные платежи и мгновенное решение.</p>
+      <div class="kpi-grid">
+        <article class="kpi glass">
+          <h3>0%</h3>
+          <p>На 12 месяцев без скрытых комиссий</p>
+        </article>
+        <article class="kpi glass">
+          <h3>15 минут</h3>
+          <p>Среднее время одобрения заявки</p>
+        </article>
+        <article class="kpi glass">
+          <h3>40 000+</h3>
+          <p>Довольных клиентов TechZone</p>
+        </article>
+        <article class="kpi glass">
+          <h3>до 25%</h3>
+          <p>Оплата бонусами от суммы заказа</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Подбор по категориям</h2>
+      <p class="section-subtitle">Быстрый выбор телефона под ваш сценарий.</p>
+      <div class="card-grid">
+        <article class="category-card glass">
+          <span class="pill">Для игр</span>
+          <h3>Максимальная производительность</h3>
+          <p>Высокая частота экрана, мощный чип и эффективное охлаждение.</p>
+          <a class="btn btn-soft" href="catalog.html?task=games">Смотреть</a>
+        </article>
+        <article class="category-card glass">
+          <span class="pill">Для фото</span>
+          <h3>Фокус на камеру</h3>
+          <p>Оптическая стабилизация, качественная ночная съемка и портретный режим.</p>
+          <a class="btn btn-soft" href="catalog.html?task=photo">Смотреть</a>
+        </article>
+        <article class="category-card glass">
+          <span class="pill">Для учебы</span>
+          <h3>Доступно и надежно</h3>
+          <p>Оптимальный баланс цены, автономности и производительности.</p>
+          <a class="btn btn-soft" href="catalog.html?task=study">Смотреть</a>
+        </article>
+        <article class="category-card glass">
+          <span class="pill">Для работы</span>
+          <h3>Скорость и многозадачность</h3>
+          <p>Большой объем памяти и стабильная работа при высоких нагрузках.</p>
+          <a class="btn btn-soft" href="catalog.html?task=work">Смотреть</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="toolbar">
+        <div>
+          <h2 class="section-title">Популярные телефоны</h2>
+          <p class="section-subtitle">Топ-модели, которые чаще всего выбирают в этом месяце.</p>
+        </div>
+        <a class="btn btn-ghost" href="catalog.html">Весь каталог</a>
+      </div>
+      <div id="popularGrid" class="card-grid"></div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Преимущества программ TechZone</h2>
+      <p class="section-subtitle">Покупайте выгоднее: бонусы + реферальная программа.</p>
+      <div class="info-grid">
+        <article class="info-card glass">
+          <span class="pill">Бонусная программа</span>
+          <h3>Копите и списывайте баллы</h3>
+          <p>Получайте бонусы за каждую покупку, отзывы и участие в промо-акциях.</p>
+          <a class="btn btn-neon" href="BonusProgram.html">Перейти к бонусам</a>
+        </article>
+        <article class="info-card glass">
+          <span class="pill">Реферальная программа</span>
+          <h3>Зарабатывайте с приглашений</h3>
+          <p>Делитесь личной ссылкой, получайте вознаграждение за покупки друзей.</p>
+          <a class="btn btn-neon" href="ReferalProgram.html">Открыть реферальную</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">Честные отзывы</h2>
+      <p class="section-subtitle">Отзывы публикуются автоматически и не редактируются администрацией.</p>
+      <div id="homeReviews" class="card-grid"></div>
+      <div class="notice">Мы показываем только реальные отзывы после подтвержденной покупки.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Все права защищены.</span>
+      <div class="inline-links">
+        <a href="catalog.html">Каталог</a>
+        <a href="credit.html">Кредит</a>
+        <a href="Order.html">Оформление заказа</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

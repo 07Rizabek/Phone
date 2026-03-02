@@ -1,0 +1,128 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Кредит и Рассрочка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="credit">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Кредит / Рассрочка</h1>
+    <p class="section-subtitle">Прозрачные условия кредитования и моментальный предварительный расчет.</p>
+
+    <div class="info-grid">
+      <article class="info-card glass">
+        <span class="pill success">0% на 12 месяцев</span>
+        <h3>Акционный кредит</h3>
+        <p>Без переплат при участии банков-партнеров и наличии первоначального взноса.</p>
+      </article>
+      <article class="info-card glass">
+        <span class="pill">Рассрочка до 24 мес.</span>
+        <h3>Гибкий срок</h3>
+        <p>Подберите удобный график платежей и зафиксируйте ежемесячную сумму.</p>
+      </article>
+      <article class="info-card glass">
+        <span class="pill">Онлайн-одобрение</span>
+        <h3>Быстрое оформление</h3>
+        <p>Заявка заполняется за несколько минут, решение приходит в течение 15 минут.</p>
+      </article>
+    </div>
+
+    <section class="section">
+      <article class="glass widget">
+        <h2 class="section-title">Калькулятор кредита</h2>
+        <div class="form-grid">
+          <label>
+            Стоимость товара
+            <input type="number" id="creditAmount" value="79990" min="10000" step="1000">
+          </label>
+          <label>
+            Первоначальный взнос
+            <input type="number" id="creditInitial" value="10000" min="0" step="1000">
+          </label>
+          <label>
+            Срок, месяцев
+            <input type="number" id="creditMonthsGlobal" value="12" min="3" max="36">
+          </label>
+          <label>
+            Ставка, %
+            <input type="number" id="creditAnnualRate" value="0" min="0" max="30" step="0.1">
+          </label>
+        </div>
+
+        <div class="notice">
+          <strong>Ежемесячный платеж:</strong> <span id="creditMonthlyOut">0 руб.</span><br>
+          <strong>Переплата:</strong> <span id="creditOverpayOut">0 руб.</span>
+        </div>
+
+        <div class="cta-row" style="margin-top:1rem;">
+          <a class="btn btn-neon" href="Order.html">Оформить</a>
+          <a class="btn btn-ghost" href="catalog.html">Выбрать телефон</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Партнерские банки</h2>
+      <div class="card-grid">
+        <article class="simple-card glass"><h3>Kaspi Bank</h3><p>Кредит 0% до 12 месяцев.</p></article>
+        <article class="simple-card glass"><h3>Halyk Bank</h3><p>Гибкие сроки до 24 месяцев.</p></article>
+        <article class="simple-card glass"><h3>Jusan Bank</h3><p>Быстрое онлайн-одобрение.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Какие документы нужны?</summary>
+          <p>Обычно нужен только удостоверяющий документ и действующий номер телефона.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли погасить досрочно?</summary>
+          <p>Да, досрочное погашение доступно без штрафов по большинству программ.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Есть ли скрытые комиссии?</summary>
+          <p>Нет, все условия отображаются до подтверждения заявки.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Удобные финансовые условия для покупки.</span>
+      <div class="inline-links">
+        <a href="Order.html">Оформить заказ</a>
+        <a href="catalog.html">Каталог</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

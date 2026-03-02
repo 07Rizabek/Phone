@@ -1,0 +1,103 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - Профиль{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Профиль пользователя</h1>
+  <p class="section-subtitle">Личные данные, история заказов, бонусы и реферальная статистика.</p>
+
+  <section class="stats-grid">
+    <article class="stat-card glass">
+      <h3 id="profilePoints">{{ profile_obj.bonus_points }}</h3>
+      <p>Бонусный баланс</p>
+    </article>
+    <article class="stat-card glass">
+      <h3 id="profileRefEarned">{{ profile_obj.referral_earnings|money }}</h3>
+      <p>Заработано по реферальной</p>
+    </article>
+    <article class="stat-card glass">
+      <h3 id="profileRefInvited">{{ profile_obj.referral_invited }}</h3>
+      <p>Приглашено друзей</p>
+    </article>
+    <article class="stat-card glass">
+      <h3>24/7</h3>
+      <p>Поддержка в личном кабинете</p>
+    </article>
+  </section>
+
+  <div class="profile-grid section">
+    <section class="glass checkout-wrap">
+      <h2 class="section-title">Личные данные</h2>
+      <form method="post" id="profileForm" class="form-grid">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label>
+          {{ form.name.label }}
+          {{ form.name }}
+          {{ form.name.errors }}
+        </label>
+        <label>
+          {{ form.phone.label }}
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </label>
+        <label>
+          {{ form.email.label }}
+          {{ form.email }}
+          {{ form.email.errors }}
+        </label>
+        <label>
+          {{ form.city.label }}
+          {{ form.city }}
+          {{ form.city.errors }}
+        </label>
+        <button class="btn btn-neon" type="submit">Сохранить данные</button>
+      </form>
+    </section>
+
+    <section class="glass checkout-wrap">
+      <h2 class="section-title">История заказов</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Номер</th>
+              <th>Дата</th>
+              <th>Сумма</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="profileOrders">
+            {% for order in orders %}
+              <tr>
+                <td>{{ order.order_number }}</td>
+                <td>{{ order.created_at|date:"Y-m-d" }}</td>
+                <td>{{ order.total|money }}</td>
+                <td class="{{ order.get_status_display|order_status_class }}">{{ order.get_status_display }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4">Заказов пока нет.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Избранные товары</h2>
+    <div id="profileFavorites" class="card-grid">
+      {% for product in favorites %}
+        {% include "shop/partials/product_card.html" with product=product %}
+      {% empty %}
+        <article class="simple-card glass">
+          <h3>Избранного пока нет</h3>
+          <p>Добавляйте модели из каталога, чтобы быстро вернуться к ним позже.</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,115 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Профиль</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="profile">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Профиль пользователя</h1>
+    <p class="section-subtitle">Личные данные, история заказов, бонусы и реферальная статистика.</p>
+
+    <section class="stats-grid">
+      <article class="stat-card glass">
+        <h3 id="profilePoints">0</h3>
+        <p>Бонусный баланс</p>
+      </article>
+      <article class="stat-card glass">
+        <h3 id="profileRefEarned">0 руб.</h3>
+        <p>Заработано по реферальной</p>
+      </article>
+      <article class="stat-card glass">
+        <h3 id="profileRefInvited">0</h3>
+        <p>Приглашено друзей</p>
+      </article>
+      <article class="stat-card glass">
+        <h3>24/7</h3>
+        <p>Поддержка в личном кабинете</p>
+      </article>
+    </section>
+
+    <div class="profile-grid section">
+      <section class="glass checkout-wrap">
+        <h2 class="section-title">Личные данные</h2>
+        <form id="profileForm" class="form-grid">
+          <label>
+            Имя
+            <input id="profileName" type="text" required>
+          </label>
+          <label>
+            Телефон
+            <input id="profilePhone" type="tel" required>
+          </label>
+          <label>
+            Email
+            <input id="profileEmail" type="email" required>
+          </label>
+          <label>
+            Город
+            <input id="profileCity" type="text" required>
+          </label>
+          <button class="btn btn-neon" type="submit">Сохранить данные</button>
+        </form>
+      </section>
+
+      <section class="glass checkout-wrap">
+        <h2 class="section-title">История заказов</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Номер</th>
+                <th>Дата</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="profileOrders"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">Избранные товары</h2>
+      <div id="profileFavorites" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Управляйте покупками из профиля.</span>
+      <div class="inline-links">
+        <a href="BonusProgram.html">Бонусы</a>
+        <a href="ReferalProgram.html">Рефералы</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

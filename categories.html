@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Категории</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="categories">
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="logo" href="home.html">Tech<span>Zone</span></a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Открыть меню">&#9776;</button>
+      <nav class="main-nav" data-main-nav>
+        <a href="home.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог</a>
+        <a href="categories.html" data-nav="categories">Категории</a>
+        <a href="credit.html" data-nav="credit">Кредит</a>
+        <a href="BonusProgram.html" data-nav="bonus">Бонусы</a>
+        <a href="ReferalProgram.html" data-nav="referral">Рефералы</a>
+        <a href="Profile.html" data-nav="profile">Профиль</a>
+      </nav>
+      <a class="cart-link" href="basket.html">Корзина <span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="section container">
+    <h1 class="section-title">Категории смартфонов</h1>
+    <p class="section-subtitle">Выберите готовую подборку или перейдите к умной фильтрации.</p>
+
+    <div id="categoryGrid" class="card-grid"></div>
+
+    <section class="section">
+      <article class="glass simple-card">
+        <h2>Умная фильтрация</h2>
+        <p>Если нужна более точная подборка по цене, памяти и камере, используйте каталог с динамическими фильтрами.</p>
+        <div class="cta-row">
+          <a class="btn btn-neon" href="catalog.html">Открыть каталог</a>
+          <a class="btn btn-ghost" href="catalog.html?task=games">Для игр</a>
+          <a class="btn btn-ghost" href="catalog.html?task=photo">Для фото</a>
+          <a class="btn btn-ghost" href="catalog.html?task=study">Для учебы</a>
+          <a class="btn btn-ghost" href="catalog.html?task=work">Для работы</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <span>© 2026 TechZone. Категории для каждого сценария.</span>
+      <div class="inline-links">
+        <a href="catalog.html">Каталог</a>
+        <a href="home.html">Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,92 @@
+{% extends "shop/base.html" %}
+{% load shop_extras %}
+
+{% block title %}TechZone - Каталог{% endblock %}
+
+{% block content %}
+<main class="section container">
+  <h1 class="section-title">Каталог смартфонов</h1>
+  <p class="section-subtitle">Фильтруйте по цене, бренду, памяти, камере и задачам.</p>
+
+  <div class="catalog-layout">
+    <aside class="filters glass">
+      <form method="get" class="form-grid">
+        <label>
+          Цена от
+          <input type="number" name="price_min" min="{{ filters.default_min|floatformat:0 }}" value="{{ filters.price_min|floatformat:0 }}">
+        </label>
+        <label>
+          Цена до
+          <input type="number" name="price_max" min="{{ filters.default_min|floatformat:0 }}" value="{{ filters.price_max|floatformat:0 }}">
+        </label>
+        <label>
+          Бренд
+          <select name="brand">
+            <option value="">Все бренды</option>
+            {% for brand in brands %}
+              <option value="{{ brand }}" {% if filters.brand == brand %}selected{% endif %}>{{ brand }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Память
+          <select name="memory">
+            <option value="">Любая</option>
+            <option value="128" {% if filters.memory == 128 %}selected{% endif %}>от 128 ГБ</option>
+            <option value="256" {% if filters.memory == 256 %}selected{% endif %}>от 256 ГБ</option>
+            <option value="512" {% if filters.memory == 512 %}selected{% endif %}>от 512 ГБ</option>
+          </select>
+        </label>
+        <label>
+          Камера
+          <select name="camera">
+            <option value="">Любая</option>
+            <option value="50" {% if filters.camera == 50 %}selected{% endif %}>от 50 МП</option>
+            <option value="108" {% if filters.camera == 108 %}selected{% endif %}>от 108 МП</option>
+            <option value="180" {% if filters.camera == 180 %}selected{% endif %}>от 180 МП</option>
+          </select>
+        </label>
+        <label>
+          Задачи
+          <select name="task">
+            <option value="">Все сценарии</option>
+            <option value="games" {% if filters.task == "games" %}selected{% endif %}>Для игр</option>
+            <option value="photo" {% if filters.task == "photo" %}selected{% endif %}>Для фото</option>
+            <option value="study" {% if filters.task == "study" %}selected{% endif %}>Для учебы</option>
+            <option value="work" {% if filters.task == "work" %}selected{% endif %}>Для работы</option>
+          </select>
+        </label>
+        <label>
+          Сортировка
+          <select name="sort">
+            <option value="popular" {% if filters.sort == "popular" %}selected{% endif %}>Популярные</option>
+            <option value="new" {% if filters.sort == "new" %}selected{% endif %}>Новые</option>
+            <option value="cheaper" {% if filters.sort == "cheaper" %}selected{% endif %}>Дешевле</option>
+            <option value="expensive" {% if filters.sort == "expensive" %}selected{% endif %}>Дороже</option>
+          </select>
+        </label>
+        <div class="cta-row">
+          <button class="btn btn-neon" type="submit">Применить</button>
+          <a class="btn btn-ghost" href="{% url 'catalog' %}">Сбросить</a>
+        </div>
+      </form>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <span class="pill">Найдено: {{ products|length }}</span>
+      </div>
+      <div class="card-grid">
+        {% for product in products %}
+          {% include "shop/partials/product_card.html" with product=product %}
+        {% empty %}
+          <article class="simple-card glass">
+            <h3>Нет результатов</h3>
+            <p>По выбранным параметрам товаров не найдено.</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}

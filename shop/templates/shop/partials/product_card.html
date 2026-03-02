@@ -1,0 +1,39 @@
+{% load shop_extras %}
+<article class="phone-card glass">
+  <div class="phone-media">
+    {% if product.main_image %}
+      <img src="{{ product.main_image.image_url }}" alt="{{ product.name }}">
+    {% endif %}
+  </div>
+  <h3 class="phone-title">{{ product.name }}</h3>
+  <p class="phone-meta">{{ product.brand }} · {{ product.memory_gb }} ГБ · {{ product.camera_mp }} МП</p>
+  <div class="price-row">
+    <span class="price">{{ product.price|money }}</span>
+    {% if product.old_price %}
+      <span class="old-price">{{ product.old_price|money }}</span>
+    {% endif %}
+  </div>
+  <div class="cta-row" style="margin-top:.6rem;">
+    <span class="pill {% if product.is_credit0 %}success{% else %}warn{% endif %}">
+      {% if product.is_credit0 %}0% кредит{% else %}Рассрочка{% endif %}
+    </span>
+    {% for task in product.tasks %}
+      <span class="pill">{{ task|task_label }}</span>
+    {% endfor %}
+  </div>
+  <div class="card-actions">
+    <a class="btn btn-ghost" href="{% url 'product_detail' slug=product.slug %}">Подробнее</a>
+    <form method="post" action="{% url 'cart_add' product_id=product.id %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="btn btn-soft" type="submit">В корзину</button>
+    </form>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'favorite_toggle' product_id=product.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="icon-btn {% if product.id in user_favorite_ids %}active{% endif %}" type="submit">&#9829;</button>
+      </form>
+    {% endif %}
+  </div>
+</article>
